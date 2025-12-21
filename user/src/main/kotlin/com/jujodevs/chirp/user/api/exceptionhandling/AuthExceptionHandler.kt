@@ -1,7 +1,9 @@
 package com.jujodevs.chirp.user.api.exceptionhandling
 
+import com.jujodevs.chirp.user.domain.exception.InvalidCredentialsException
 import com.jujodevs.chirp.user.domain.exception.InvalidTokenException
 import com.jujodevs.chirp.user.domain.exception.UserAlreadyExistsException
+import com.jujodevs.chirp.user.domain.exception.UserNotFoundException
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.MethodArgumentNotValidException
@@ -19,6 +21,24 @@ class AuthExceptionHandler {
         e: UserAlreadyExistsException
     ) = mapOf(
         "code" to "USER_EXISTS",
+        "message" to e.message,
+    )
+
+    @ExceptionHandler(UserNotFoundException::class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    fun onUserNotFoundException(
+        e: UserNotFoundException
+    ) = mapOf(
+        "code" to "USER_NOT_FOUND",
+        "message" to e.message,
+    )
+
+    @ExceptionHandler(InvalidCredentialsException::class)
+    @ResponseStatus(HttpStatus.UNAUTHORIZED)
+    fun onInvalidCredentialsException(
+        e: InvalidCredentialsException
+    ) = mapOf(
+        "code" to "INVALID_CREDENTIALS",
         "message" to e.message,
     )
 
