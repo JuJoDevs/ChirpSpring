@@ -5,12 +5,15 @@ javaVersion = "21"
 kotlin = "2.2.21"
 spring-boot = "4.0.1"
 spring-dependency-management = "1.1.7"
-jackson = "2.17.0"
+jackson = "3.0.3"
 jakarta = "6.1.0"
 jwt = "0.13.0"
 okhttp = "5.3.0"
 firebase = "9.7.0"
 kotlinx-coroutines = "1.10.2"
+mockk = "1.14.7"
+kluent = "1.73"
+kotest = "6.0.7"
 
 [libraries]
 # Build login
@@ -43,7 +46,7 @@ jwt-impl = { module = "io.jsonwebtoken:jjwt-impl", version.ref = "jwt" }
 jwt-jackson = { module = "io.jsonwebtoken:jjwt-jackson", version.ref = "jwt" }
 
 # Jackson
-jackson-module-kotlin = { module = "com.fasterxml.jackson.module:jackson-module-kotlin", version.ref = "jackson" }
+jackson-module-kotlin = { module = "tools.jackson.module:jackson-module-kotlin", version.ref = "jackson" }
 
 # Kotlin
 kotlin-reflect = { module = "org.jetbrains.kotlin:kotlin-reflect" }
@@ -67,6 +70,10 @@ spring-rabbit-test = { module = "org.springframework.amqp:spring-rabbit-test" }
 spring-restdocs-mockmvc = { module = "org.springframework.restdocs:spring-restdocs-mockmvc" }
 spring-security-test = { module = "org.springframework.security:spring-security-test" }
 junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
+mockk = { module = "io.mockk:mockk", version.ref = "mockk" }
+kluent = { module = "org.amshove.kluent:kluent", version.ref = "kluent" }
+kotest = { group = "io.kotest", name = "kotest-assertions-core", version.ref = "kotest" }
+kotest-assertions-table = { group = "io.kotest", name = "kotest-assertions-table", version.ref = "kotest" }
 
 [plugins]
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }

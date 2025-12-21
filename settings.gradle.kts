@@ -22,3 +22,5 @@ include(":chat")
 include(":common")
 include(":notification")
 include(":user")
+
+include("test-common")

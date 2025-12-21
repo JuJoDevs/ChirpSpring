@@ -1,5 +1,9 @@
+import com.jujodevs.chirp.buildlogic.convention.IMPLEMENTATION
+import com.jujodevs.chirp.buildlogic.convention.TEST_IMPLEMENTATION
+import com.jujodevs.chirp.buildlogic.convention.TEST_RUNTIME_ONLY
 import com.jujodevs.chirp.buildlogic.convention.getJavaVersion
 import com.jujodevs.chirp.buildlogic.convention.getSpringBootVersion
+import com.jujodevs.chirp.buildlogic.convention.libs
 import org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
@@ -18,12 +22,12 @@ dependencyManagement {
 
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(getJavaVersion().toInt())
+        languageVersion = JavaLanguageVersion.of(getJavaVersion())
     }
 }
 
 configure<KotlinJvmProjectExtension> {
-    jvmToolchain(getJavaVersion().toInt())
+    jvmToolchain(getJavaVersion())
 }
 
 tasks.withType<KotlinCompile> {
@@ -33,7 +37,11 @@ tasks.withType<KotlinCompile> {
 }
 
 dependencies {
-    testImplementation(kotlin("test"))
+    TEST_IMPLEMENTATION(project(":test-common"))
+    TEST_IMPLEMENTATION(libs.findLibrary("kotlin-test-junit5").get())
+    TEST_IMPLEMENTATION(libs.findLibrary("mockk").get())
+    TEST_IMPLEMENTATION(libs.findLibrary("kluent").get())
+    TEST_RUNTIME_ONLY(libs.findLibrary("junit-platform-launcher").get())
 }
 
 tasks.withType<Test> {

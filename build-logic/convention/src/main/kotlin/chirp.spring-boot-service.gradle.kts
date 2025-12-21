@@ -15,8 +15,9 @@ dependencies {
     IMPLEMENTATION(libs.findLibrary("kotlin-reflect").get())
     IMPLEMENTATION(libs.findLibrary("kotlin-stdlib").get())
     IMPLEMENTATION(libs.findLibrary("spring-boot-starter-web").get())
+    IMPLEMENTATION(libs.findLibrary("jackson-module-kotlin").get())
 
-    TEST_IMPLEMENTATION(libs.findLibrary("spring-boot-starter-test").get())
-    TEST_IMPLEMENTATION(libs.findLibrary("kotlin-test-junit5").get())
-    TEST_RUNTIME_ONLY(libs.findLibrary("junit-platform-launcher").get())
+    TEST_IMPLEMENTATION(libs.findLibrary("spring-boot-starter-test").get()) {
+        exclude(group = "org.mockito")
+    }
 }

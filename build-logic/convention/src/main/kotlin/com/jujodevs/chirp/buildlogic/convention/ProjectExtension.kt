@@ -9,7 +9,7 @@ val Project.libs: VersionCatalog
     get() = extensions.getByType<VersionCatalogsExtension>().named("libs")
 
 fun Project.getJavaVersion() =
-    this.libs.findVersion("javaVersion").get().toString()
+    this.libs.findVersion("javaVersion").get().toString().toInt()
 
 fun Project.getSpringBootVersion() =
     this.libs.findVersion("spring-boot").get().toString()
