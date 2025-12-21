@@ -25,8 +25,8 @@ class DefaultJwtService(
     private val secretKey = Keys.hmacShaKeyFor(
         Base64.decode(secretBase64)
     )
-    private val accessTokenValidityMs: Long = expirationMinutes.toLong() * 60 * 1000
-    override val refreshTokenValidityMs: Long = 30 * 24 * 60 * 60 * 1000
+    private val accessTokenValidityMs: Long = expirationMinutes.toLong() * 60L * 1000L
+    override val refreshTokenValidityMs: Long = 30L * 24L * 60L * 60L * 1000L
 
     override fun generateAccessToken(userId: UserId): String {
         return generateToken(
