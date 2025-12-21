@@ -1,0 +1,12 @@
+package com.jujodevs.chirp.user.service.jwt
+
+import com.jujodevs.chirp.user.domain.model.UserId
+
+interface JwtService {
+    val refreshTokenValidityMs: Long
+    fun generateAccessToken(userId: UserId): String
+    fun generateRefreshToken(userId: UserId): String
+    fun validateAccessToken(token: String): Boolean
+    fun validateRefreshToken(token: String): Boolean
+    fun getUserIdFromToken(token: String): UserId
+}
