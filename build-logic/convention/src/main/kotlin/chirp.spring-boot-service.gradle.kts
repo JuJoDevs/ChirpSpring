@@ -11,6 +11,7 @@ plugins {
 apply(plugin = "org.jetbrains.kotlin.plugin.jpa")
 
 dependencies {
+    IMPLEMENTATION(project(":common"))
     IMPLEMENTATION(libs.findLibrary("kotlin-reflect").get())
     IMPLEMENTATION(libs.findLibrary("kotlin-stdlib").get())
     IMPLEMENTATION(libs.findLibrary("spring-boot-starter-web").get())
