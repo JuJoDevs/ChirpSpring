@@ -38,3 +38,10 @@ jwt:
 security:
   refresh-token:
     secret: ${REFRESH_TOKEN_SECRET_BASE64}
+
+chirp:
+  email:
+    verification:
+      expiry-hours: 24
+    reset-password:
+      expiry-minutes: 30

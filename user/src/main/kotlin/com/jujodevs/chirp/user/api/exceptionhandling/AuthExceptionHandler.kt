@@ -1,7 +1,9 @@
 package com.jujodevs.chirp.user.api.exceptionhandling
 
+import com.jujodevs.chirp.user.domain.exception.EmailNotVerifiedException
 import com.jujodevs.chirp.user.domain.exception.InvalidCredentialsException
 import com.jujodevs.chirp.user.domain.exception.InvalidTokenException
+import com.jujodevs.chirp.user.domain.exception.SamePasswordException
 import com.jujodevs.chirp.user.domain.exception.UserAlreadyExistsException
 import com.jujodevs.chirp.user.domain.exception.UserNotFoundException
 import org.springframework.http.HttpStatus
@@ -48,6 +50,24 @@ class AuthExceptionHandler {
         e: InvalidTokenException
     ) = mapOf(
         "code" to "INVALID_TOKEN",
+        "message" to e.message,
+    )
+
+    @ExceptionHandler(EmailNotVerifiedException::class)
+    @ResponseStatus(HttpStatus.UNAUTHORIZED)
+    fun onEmailNotVerifiedException(
+        e: EmailNotVerifiedException
+    ) = mapOf(
+        "code" to "EMAIL_NOT_VERIFIED",
+        "message" to e.message,
+    )
+
+    @ExceptionHandler(SamePasswordException::class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    fun onSamePasswordException(
+        e: SamePasswordException
+    ) = mapOf(
+        "code" to "SAME_PASSWORD",
         "message" to e.message,
     )
 
