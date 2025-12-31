@@ -26,6 +26,10 @@ class DefaultEmailVerificationService(
     private val userRepository: UserRepository,
     @param:Value($$"${chirp.email.verification.expiry-hours}") private val expiryHours: Long,
 ): EmailVerificationService {
+    override fun resendVerificationEmail(email: String) {
+        // TODO: Trigger resend
+    }
+
     @Transactional
     override fun createVerificationToken(email: String): EmailVerificationToken {
         val userEntity =userRepository.findByEmail(email)

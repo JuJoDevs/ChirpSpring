@@ -3,7 +3,9 @@ package com.jujodevs.chirp.user.api.exceptionhandling
 import com.jujodevs.chirp.user.domain.exception.EmailNotVerifiedException
 import com.jujodevs.chirp.user.domain.exception.InvalidCredentialsException
 import com.jujodevs.chirp.user.domain.exception.InvalidTokenException
+import com.jujodevs.chirp.user.domain.exception.RateLimitException
 import com.jujodevs.chirp.user.domain.exception.SamePasswordException
+import com.jujodevs.chirp.user.domain.exception.UnauthorizedException
 import com.jujodevs.chirp.user.domain.exception.UserAlreadyExistsException
 import com.jujodevs.chirp.user.domain.exception.UserNotFoundException
 import org.springframework.http.HttpStatus
@@ -62,12 +64,30 @@ class AuthExceptionHandler {
         "message" to e.message,
     )
 
+    @ExceptionHandler(UnauthorizedException::class)
+    @ResponseStatus(HttpStatus.UNAUTHORIZED)
+    fun onUnauthorizedException(
+        e: UnauthorizedException
+    ) = mapOf(
+        "code" to "UNAUTHORIZED",
+        "message" to e.message,
+    )
+
     @ExceptionHandler(SamePasswordException::class)
     @ResponseStatus(HttpStatus.CONFLICT)
     fun onSamePasswordException(
         e: SamePasswordException
     ) = mapOf(
         "code" to "SAME_PASSWORD",
+        "message" to e.message,
+    )
+
+    @ExceptionHandler(RateLimitException::class)
+    @ResponseStatus(HttpStatus.TOO_MANY_REQUESTS)
+    fun onRateLimitException(
+        e: RateLimitException
+    ) = mapOf(
+        "code" to "RATE_LIMIT_EXCEEDED",
         "message" to e.message,
     )
 
