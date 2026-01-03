@@ -1,7 +1,7 @@
 package com.jujodevs.chirp.user.service.jwt
 
 import com.jujodevs.chirp.user.domain.exception.InvalidTokenException
-import com.jujodevs.chirp.user.domain.model.UserId
+import com.jujodevs.chirp.common.domain.type.UserId
 import io.jsonwebtoken.Claims
 import io.jsonwebtoken.Jwts
 import io.jsonwebtoken.security.Keys

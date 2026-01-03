@@ -14,9 +14,9 @@ interface EmailVerificationTokenRepository: JpaRepository<EmailVerificationToken
 
     @Modifying
     @Query("""
-        UPDATE EmailVerificationTokenEntity p
-        SET p.usedAt = CURRENT_TIMESTAMP
-        WHERE p.user = :user
+        UPDATE EmailVerificationTokenEntity e
+        SET e.usedAt = CURRENT_TIMESTAMP
+        WHERE e.user = :user
     """)
     fun invalidateActiveTokensForUser(user: UserEntity)
 }

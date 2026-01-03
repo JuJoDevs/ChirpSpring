@@ -11,5 +11,7 @@ nginx:
 
 chirp:
   rate-limit:
+    email:
+      apply-limit: true
     ip:
       apply-limit: true

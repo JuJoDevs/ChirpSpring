@@ -1,8 +1,6 @@
 package com.jujodevs.chirp.user.domain.model
 
-import java.util.UUID
-
-typealias UserId = UUID
+import com.jujodevs.chirp.common.domain.type.UserId
 
 data class User(
     val id: UserId,

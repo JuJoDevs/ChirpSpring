@@ -1,5 +1,7 @@
 package com.jujodevs.chirp.user.service.emailverification
 
+import com.jujodevs.chirp.common.domain.events.user.UserEvent
+import com.jujodevs.chirp.common.infra.message_queue.EventPublisher
 import com.jujodevs.chirp.user.domain.exception.InvalidTokenException
 import com.jujodevs.chirp.user.domain.exception.UserNotFoundException
 import com.jujodevs.chirp.user.domain.model.EmailVerificationToken
@@ -25,9 +27,22 @@ class DefaultEmailVerificationService(
     private val emailVerificationTokenRepository: EmailVerificationTokenRepository,
     private val userRepository: UserRepository,
     @param:Value($$"${chirp.email.verification.expiry-hours}") private val expiryHours: Long,
+    private val eventPublisher: EventPublisher,
 ): EmailVerificationService {
+    @Transactional
     override fun resendVerificationEmail(email: String) {
-        // TODO: Trigger resend
+        val token = createVerificationToken(email)
+
+        if (token.user.hasVerifiedEmail) return
+
+        eventPublisher.publish(
+            event = UserEvent.RequestResendVerification(
+                userId = token.user.id,
+                email = token.user.email,
+                username = token.user.username,
+                verificationToken = token.token,
+            )
+        )
     }
 
     @Transactional

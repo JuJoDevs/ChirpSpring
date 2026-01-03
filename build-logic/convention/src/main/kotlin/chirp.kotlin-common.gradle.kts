@@ -37,6 +37,9 @@ tasks.withType<KotlinCompile> {
 }
 
 dependencies {
+    IMPLEMENTATION(libs.findLibrary("jackson-module-kotlin").get())
+    IMPLEMENTATION(libs.findLibrary("kotlin-reflect").get())
+
     TEST_IMPLEMENTATION(project(":test-common"))
     TEST_IMPLEMENTATION(libs.findLibrary("kotlin-test-junit5").get())
     TEST_IMPLEMENTATION(libs.findLibrary("mockk").get())

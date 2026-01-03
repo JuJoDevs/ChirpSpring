@@ -13,7 +13,7 @@ import com.jujodevs.chirp.user.api.mappers.toAuthenticateUserDto
 import com.jujodevs.chirp.user.api.mappers.toUserDto
 import com.jujodevs.chirp.user.api.util.requestUserId
 import com.jujodevs.chirp.user.domain.model.AuthenticateUser
-import com.jujodevs.chirp.user.domain.model.UserId
+import com.jujodevs.chirp.common.domain.type.UserId
 import com.jujodevs.chirp.user.infra.ratelimiting.EmailRateLimiter
 import com.jujodevs.chirp.user.service.auth.AuthService
 import com.jujodevs.chirp.user.service.emailverification.EmailVerificationService

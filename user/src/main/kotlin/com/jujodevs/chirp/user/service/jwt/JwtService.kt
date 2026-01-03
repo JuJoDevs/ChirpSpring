@@ -1,6 +1,6 @@
 package com.jujodevs.chirp.user.service.jwt
 
-import com.jujodevs.chirp.user.domain.model.UserId
+import com.jujodevs.chirp.common.domain.type.UserId
 
 interface JwtService {
     val refreshTokenValidityMs: Long

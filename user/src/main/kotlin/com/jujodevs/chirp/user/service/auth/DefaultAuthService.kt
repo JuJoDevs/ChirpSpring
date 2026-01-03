@@ -1,5 +1,6 @@
 package com.jujodevs.chirp.user.service.auth
 
+import com.jujodevs.chirp.common.domain.events.user.UserEvent
 import com.jujodevs.chirp.user.domain.exception.EmailNotVerifiedException
 import com.jujodevs.chirp.user.domain.exception.InvalidCredentialsException
 import com.jujodevs.chirp.user.domain.exception.InvalidTokenException
@@ -7,7 +8,8 @@ import com.jujodevs.chirp.user.domain.exception.UserAlreadyExistsException
 import com.jujodevs.chirp.user.domain.exception.UserNotFoundException
 import com.jujodevs.chirp.user.domain.model.AuthenticateUser
 import com.jujodevs.chirp.user.domain.model.User
-import com.jujodevs.chirp.user.domain.model.UserId
+import com.jujodevs.chirp.common.domain.type.UserId
+import com.jujodevs.chirp.common.infra.message_queue.EventPublisher
 import com.jujodevs.chirp.user.infra.database.entities.RefreshTokenEntity
 import com.jujodevs.chirp.user.infra.database.entities.UserEntity
 import com.jujodevs.chirp.user.infra.database.mappers.toUser
@@ -34,6 +36,7 @@ class DefaultAuthService(
     private val refreshTokenRepository: RefreshTokenRepository,
     private val refreshTokenHasher: RefreshTokenHasher,
     private val emailVerificationService: EmailVerificationService,
+    private val eventPublisher: EventPublisher,
 ): AuthService {
     @Transactional
     override fun register(email: String, username: String, password: String): User {
@@ -54,6 +57,15 @@ class DefaultAuthService(
         ).toUser()
 
         val token = emailVerificationService.createVerificationToken(trimmedEmail)
+
+        eventPublisher.publish(
+            event = UserEvent.Created(
+                userId = savedUser.id,
+                email = savedUser.email,
+                username = savedUser.username,
+                verificationToken = token.token,
+            )
+        )
 
         return savedUser
     }

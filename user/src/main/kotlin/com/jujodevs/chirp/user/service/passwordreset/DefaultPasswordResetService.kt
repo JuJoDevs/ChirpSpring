@@ -4,7 +4,7 @@ import com.jujodevs.chirp.user.domain.exception.InvalidCredentialsException
 import com.jujodevs.chirp.user.domain.exception.InvalidTokenException
 import com.jujodevs.chirp.user.domain.exception.SamePasswordException
 import com.jujodevs.chirp.user.domain.exception.UserNotFoundException
-import com.jujodevs.chirp.user.domain.model.UserId
+import com.jujodevs.chirp.common.domain.type.UserId
 import com.jujodevs.chirp.user.infra.database.entities.PasswordResetTokenEntity
 import com.jujodevs.chirp.user.infra.database.repositories.RefreshTokenRepository
 import com.jujodevs.chirp.user.infra.database.repositories.ResetPasswordTokenRepository

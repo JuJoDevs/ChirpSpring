@@ -9,7 +9,9 @@ import org.springframework.stereotype.Component
 
 @Component
 class EmailRateLimiter(
-    private val redisTemplate: StringRedisTemplate
+    private val redisTemplate: StringRedisTemplate,
+    @param:Value($$"${chirp.rate-limit.email.apply-limit}")
+    private val applyLimit: Boolean,
 ) {
     companion object {
         private const val EMAIL_RATE_LIMIT_PREFIX = "email_rate:email"
@@ -31,21 +33,25 @@ class EmailRateLimiter(
         email: String,
         action: () -> Unit,
     ) {
-        val normalizedEmail = email.lowercase().trim()
+        if (applyLimit) {
+            val normalizedEmail = email.lowercase().trim()
 
-        val rateLimitKey = "$EMAIL_RATE_LIMIT_PREFIX:$normalizedEmail"
-        val attemptCountKey = "$EMAIL_ATTEMPT_LIMIT_PREFIX:$normalizedEmail"
+            val rateLimitKey = "$EMAIL_RATE_LIMIT_PREFIX:$normalizedEmail"
+            val attemptCountKey = "$EMAIL_ATTEMPT_LIMIT_PREFIX:$normalizedEmail"
 
-        val result = redisTemplate.execute(
-            rateLimitScript,
-            listOf(rateLimitKey, attemptCountKey)
-        )
+            val result = redisTemplate.execute(
+                rateLimitScript,
+                listOf(rateLimitKey, attemptCountKey)
+            )
 
-        val attemptCount = result[0]
-        val ttl = result[1]
+            val attemptCount = result[0]
+            val ttl = result[1]
 
-        if (attemptCount == -1L) {
-            throw RateLimitException(resetsInSeconds = ttl)
+            if (attemptCount == -1L) {
+                throw RateLimitException(resetsInSeconds = ttl)
+            }
         }
+
+        action()
     }
 }

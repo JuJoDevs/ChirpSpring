@@ -2,3 +2,7 @@ plugins {
     alias(libs.plugins.chirp.kotlin.common)
     alias(libs.plugins.spring.boot)
 }
+
+dependencies {
+    implementation(libs.spring.boot.starter.amqp)
+}
