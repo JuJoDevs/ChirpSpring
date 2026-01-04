@@ -38,6 +38,17 @@ spring:
         format_sql: true
         show_sql: true
 
+  mail:
+    username: ${MAIL_USERNAME}
+    password: ${MAIL_PASSWORD}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+
   rabbitmq:
     host: seal.lmq.cloudamqp.com
     password: ${RABBITMQ_PASSWORD}
@@ -69,6 +80,7 @@ security:
 
 chirp:
   email:
+    from: mail@pl-coding.com
     verification:
       expiry-hours: 24
     reset-password:
@@ -80,7 +92,3 @@ nginx:
     - "::1" # IPv6 localhost
     - "172.17.0.0/16" # nginx container IP when using Docker
     - "10.0.0.5/32" # nginx server IP (if separate machine)
-
-logging:
-  level:
-    org.springframework.amqp: DEBUG

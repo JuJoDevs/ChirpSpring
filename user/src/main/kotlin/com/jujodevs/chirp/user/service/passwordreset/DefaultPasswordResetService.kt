@@ -1,10 +1,12 @@
 package com.jujodevs.chirp.user.service.passwordreset
 
+import com.jujodevs.chirp.common.domain.events.user.UserEvent
 import com.jujodevs.chirp.user.domain.exception.InvalidCredentialsException
 import com.jujodevs.chirp.user.domain.exception.InvalidTokenException
 import com.jujodevs.chirp.user.domain.exception.SamePasswordException
 import com.jujodevs.chirp.user.domain.exception.UserNotFoundException
 import com.jujodevs.chirp.common.domain.type.UserId
+import com.jujodevs.chirp.common.infra.message_queue.EventPublisher
 import com.jujodevs.chirp.user.infra.database.entities.PasswordResetTokenEntity
 import com.jujodevs.chirp.user.infra.database.repositories.RefreshTokenRepository
 import com.jujodevs.chirp.user.infra.database.repositories.ResetPasswordTokenRepository
@@ -29,6 +31,7 @@ class DefaultPasswordResetService(
     private val passwordEncoder: PasswordEncoder,
     private val refreshTokenRepository: RefreshTokenRepository,
     @param:Value($$"${chirp.email.reset-password.expiry-minutes}") private val expiryMinutes: Long,
+    private val eventPublisher: EventPublisher,
 ): PasswordResetService {
     @Transactional
     override fun requestPasswordReset(email: String) {
@@ -42,7 +45,15 @@ class DefaultPasswordResetService(
         )
         resetPasswordTokenRepository.save(token)
 
-        // TODO: Inform notification service about password reset trigger to send email
+        eventPublisher.publish(
+            event = UserEvent.RequestResetPassword(
+                userId = user.id!!,
+                email = user.email,
+                username = user.username,
+                passwordResetToken = token.token,
+                expiresInMinutes = expiryMinutes,
+            )
+        )
     }
 
     @Transactional
