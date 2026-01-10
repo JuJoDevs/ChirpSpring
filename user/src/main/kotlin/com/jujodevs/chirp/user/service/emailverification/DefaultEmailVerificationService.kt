@@ -61,7 +61,7 @@ class DefaultEmailVerificationService(
     }
 
     @Transactional
-    override fun verifyEmail(token: String): User {
+    override fun verifyEmail(token: String) {
         val verificationToken = emailVerificationTokenRepository.findByToken(token)
         ?: throw InvalidTokenException(INVALID_EMAIL_TOKEN_MESSAGE)
 
@@ -75,11 +75,19 @@ class DefaultEmailVerificationService(
             }
         )
 
-        return userRepository.save(
+        userRepository.save(
             verificationToken.user.apply {
                 this.hasVerifiedEmail = true
             }
-        ).toUser()
+        )
+
+        eventPublisher.publish(
+            event = UserEvent.Verified(
+                userId = verificationToken.user.id!!,
+                email = verificationToken.user.email,
+                username = verificationToken.user.username
+            )
+        )
     }
 
     @Scheduled(cron = "0 0 3 * * *")
