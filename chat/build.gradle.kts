@@ -4,5 +4,6 @@ plugins {
 
 dependencies {
     implementation(libs.spring.boot.starter.data.jpa)
+    implementation(libs.spring.boot.starter.validation)
     runtimeOnly(libs.postgresql)
 }

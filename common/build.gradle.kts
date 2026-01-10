@@ -5,4 +5,5 @@ plugins {
 
 dependencies {
     implementation(libs.spring.boot.starter.amqp)
+    implementation(libs.spring.boot.starter.security)
 }

@@ -11,21 +11,17 @@ import com.jujodevs.chirp.user.api.dto.ResetPasswordRequest
 import com.jujodevs.chirp.user.api.dto.UserDto
 import com.jujodevs.chirp.user.api.mappers.toAuthenticateUserDto
 import com.jujodevs.chirp.user.api.mappers.toUserDto
-import com.jujodevs.chirp.user.api.util.requestUserId
-import com.jujodevs.chirp.user.domain.model.AuthenticateUser
-import com.jujodevs.chirp.common.domain.type.UserId
+import com.jujodevs.chirp.common.api.util.requestUserId
 import com.jujodevs.chirp.user.infra.ratelimiting.EmailRateLimiter
 import com.jujodevs.chirp.user.service.auth.AuthService
 import com.jujodevs.chirp.user.service.emailverification.EmailVerificationService
 import com.jujodevs.chirp.user.service.passwordreset.PasswordResetService
 import jakarta.validation.Valid
-import org.springframework.security.core.context.SecurityContextHolder
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.bind.annotation.RequestBody
 import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RequestParam
-import org.springframework.web.bind.annotation.ResponseBody
 import org.springframework.web.bind.annotation.RestController
 import java.util.concurrent.TimeUnit
 

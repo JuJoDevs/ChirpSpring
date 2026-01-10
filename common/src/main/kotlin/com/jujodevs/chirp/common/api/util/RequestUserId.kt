@@ -1,6 +1,6 @@
-package com.jujodevs.chirp.user.api.util
+package com.jujodevs.chirp.common.api.util
 
-import com.jujodevs.chirp.user.domain.exception.UnauthorizedException
+import com.jujodevs.chirp.common.domain.exception.UnauthorizedException
 import com.jujodevs.chirp.common.domain.type.UserId
 import org.springframework.security.core.context.SecurityContextHolder
 
