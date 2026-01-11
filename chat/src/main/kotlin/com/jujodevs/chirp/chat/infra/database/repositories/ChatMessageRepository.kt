@@ -10,7 +10,7 @@ import org.springframework.data.jpa.repository.JpaRepository
 import org.springframework.data.jpa.repository.Query
 import java.time.Instant
 
-interface ChatMessagesRepository: JpaRepository<ChatMessageEntity, ChatMessageId> {
+interface ChatMessageRepository: JpaRepository<ChatMessageEntity, ChatMessageId> {
     @Query("""
         SELECT m
         FROM ChatMessageEntity m

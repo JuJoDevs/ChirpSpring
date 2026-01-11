@@ -25,5 +25,5 @@ interface ChatRepository: JpaRepository<ChatEntity, ChatId> {
         JOIN c.participants p
         WHERE p.userId = :userId
     """)
-    fun findAllByUserId(userId: String): List<ChatEntity>
+    fun findAllByUserId(userId: UserId): List<ChatEntity>
 }
