@@ -1,4 +1,4 @@
-package com.jujodevs.chirp.user.domain.exception
+package com.jujodevs.chirp.common.domain.exception
 
 class InvalidTokenException(
     override val message: String?

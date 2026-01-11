@@ -5,5 +5,5 @@ import com.jujodevs.chirp.common.domain.type.UserId
 
 data class ChatParticipantLeftEvent(
     val chatId: ChatId,
-    val userIds: UserId,
+    val userId: UserId,
 )

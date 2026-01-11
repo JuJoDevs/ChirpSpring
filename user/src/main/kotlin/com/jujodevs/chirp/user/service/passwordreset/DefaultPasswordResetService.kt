@@ -2,7 +2,7 @@ package com.jujodevs.chirp.user.service.passwordreset
 
 import com.jujodevs.chirp.common.domain.events.user.UserEvent
 import com.jujodevs.chirp.user.domain.exception.InvalidCredentialsException
-import com.jujodevs.chirp.user.domain.exception.InvalidTokenException
+import com.jujodevs.chirp.common.domain.exception.InvalidTokenException
 import com.jujodevs.chirp.user.domain.exception.SamePasswordException
 import com.jujodevs.chirp.user.domain.exception.UserNotFoundException
 import com.jujodevs.chirp.common.domain.type.UserId

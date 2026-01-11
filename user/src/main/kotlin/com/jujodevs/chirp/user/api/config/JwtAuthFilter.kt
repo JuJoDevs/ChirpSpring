@@ -1,6 +1,6 @@
 package com.jujodevs.chirp.user.api.config
 
-import com.jujodevs.chirp.user.service.jwt.JwtService
+import com.jujodevs.chirp.common.service.jwt.JwtService
 import jakarta.servlet.FilterChain
 import jakarta.servlet.http.HttpServletRequest
 import jakarta.servlet.http.HttpServletResponse

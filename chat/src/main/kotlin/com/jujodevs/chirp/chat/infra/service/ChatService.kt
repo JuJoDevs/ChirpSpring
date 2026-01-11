@@ -15,7 +15,6 @@ import com.jujodevs.chirp.chat.infra.database.mappers.toChatMessage
 import com.jujodevs.chirp.chat.infra.database.repositories.ChatMessageRepository
 import com.jujodevs.chirp.chat.infra.database.repositories.ChatParticipantRepository
 import com.jujodevs.chirp.chat.infra.database.repositories.ChatRepository
-import com.jujodevs.chirp.common.api.util.requestUserId
 import com.jujodevs.chirp.common.domain.exception.ForbiddenException
 import com.jujodevs.chirp.common.domain.type.ChatId
 import com.jujodevs.chirp.common.domain.type.UserId
@@ -162,7 +161,7 @@ class ChatService(
         applicationEventPublisher.publishEvent(
             ChatParticipantLeftEvent(
                 chatId = chatId,
-                userIds = userId,
+                userId = userId,
             )
         )
     }

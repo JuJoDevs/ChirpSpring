@@ -2,7 +2,7 @@ package com.jujodevs.chirp.user.service.emailverification
 
 import com.jujodevs.chirp.common.domain.events.user.UserEvent
 import com.jujodevs.chirp.common.infra.message_queue.EventPublisher
-import com.jujodevs.chirp.user.domain.exception.InvalidTokenException
+import com.jujodevs.chirp.common.domain.exception.InvalidTokenException
 import com.jujodevs.chirp.user.domain.exception.UserNotFoundException
 import com.jujodevs.chirp.user.domain.model.EmailVerificationToken
 import com.jujodevs.chirp.user.domain.model.User

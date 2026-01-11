@@ -1,4 +1,4 @@
-package com.jujodevs.chirp.user.service.jwt
+package com.jujodevs.chirp.common.service.jwt
 
 import com.jujodevs.chirp.common.domain.type.UserId
 

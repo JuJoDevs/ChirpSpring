@@ -3,7 +3,7 @@ package com.jujodevs.chirp.user.service.auth
 import com.jujodevs.chirp.common.domain.events.user.UserEvent
 import com.jujodevs.chirp.user.domain.exception.EmailNotVerifiedException
 import com.jujodevs.chirp.user.domain.exception.InvalidCredentialsException
-import com.jujodevs.chirp.user.domain.exception.InvalidTokenException
+import com.jujodevs.chirp.common.domain.exception.InvalidTokenException
 import com.jujodevs.chirp.user.domain.exception.UserAlreadyExistsException
 import com.jujodevs.chirp.user.domain.exception.UserNotFoundException
 import com.jujodevs.chirp.user.domain.model.AuthenticateUser
@@ -18,13 +18,11 @@ import com.jujodevs.chirp.user.infra.database.repositories.UserRepository
 import com.jujodevs.chirp.user.infra.security.PasswordEncoder
 import com.jujodevs.chirp.user.infra.security.RefreshTokenHasher
 import com.jujodevs.chirp.user.service.emailverification.EmailVerificationService
-import com.jujodevs.chirp.user.service.jwt.JwtService
+import com.jujodevs.chirp.common.service.jwt.JwtService
 import org.springframework.data.repository.findByIdOrNull
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
-import java.security.MessageDigest
 import java.time.Instant
-import java.util.Base64
 
 private const val INVALID_REFRESH_TOKEN_MESSAGE = "Invalid refresh token"
 
