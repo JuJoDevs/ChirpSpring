@@ -15,7 +15,7 @@ class WebSocketConfig(
 ): WebSocketConfigurer {
     override fun registerWebSocketHandlers(registry: WebSocketHandlerRegistry) {
         registry
-            .addHandler(handler, "ws/chat")
+            .addHandler(handler, "/ws/chat")
             .setAllowedOrigins(
                 *webSocketProperties.allowedOrigins.toTypedArray()
             )

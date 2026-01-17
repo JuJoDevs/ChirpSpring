@@ -1,5 +1,6 @@
 package com.jujodevs.chirp.chat.api.websocket
 
+import com.jujodevs.chirp.chat.api.dto.ProfilePictureUpdateDto
 import com.jujodevs.chirp.chat.api.dto.websocket.ChatParticipantsChangedDto
 import com.jujodevs.chirp.chat.api.dto.websocket.DeleteMessageDto
 import com.jujodevs.chirp.chat.api.dto.websocket.ErrorDto
@@ -12,6 +13,7 @@ import com.jujodevs.chirp.chat.api.mappers.toChatMessageDto
 import com.jujodevs.chirp.chat.domain.event.ChatParticipantLeftEvent
 import com.jujodevs.chirp.chat.domain.event.ChatParticipantsJoinedEvent
 import com.jujodevs.chirp.chat.domain.event.MessageDeleteEvent
+import com.jujodevs.chirp.chat.domain.event.ProfilePictureUpdatedEvent
 import com.jujodevs.chirp.chat.infra.service.ChatMessageService
 import com.jujodevs.chirp.chat.infra.service.ChatService
 import com.jujodevs.chirp.common.domain.type.ChatId
@@ -309,6 +311,46 @@ class ChatWebSocketHandler(
                 )
             )
         )
+    }
+
+    @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
+    fun onProfilePictureUpdated(event: ProfilePictureUpdatedEvent) {
+        val userChats = connectionLock.read {
+            userChatIds[event.userId]?.toList() ?: emptyList()
+        }
+
+        val dto = ProfilePictureUpdateDto(
+            userId = event.userId,
+            newUrl = event.newUrl,
+        )
+
+        val sessionIds = mutableSetOf<String>()
+        userChats.forEach { chatId ->
+            connectionLock.read {
+                chatToSessions[chatId]?.let { sessions ->
+                    sessionIds.addAll(sessions)
+                }
+            }
+        }
+
+        val webSocketMessage = OutgoingWebSocketMessage(
+            type = OutgoingWebSocketMessageType.PROFILE_PICTURE_UPDATED,
+            payload = objectMapper.writeValueAsString(dto)
+        )
+        val messageJson = objectMapper.writeValueAsString(webSocketMessage)
+
+        sessionIds.forEach { sessionId ->
+            val userSession = connectionLock.read {
+                sessions[sessionId]
+            } ?: return@forEach
+            try {
+                if (userSession.session.isOpen) {
+                    userSession.session.sendMessage(TextMessage(messageJson))
+                }
+            } catch (e: Exception) {
+                logger.error("Could not send profile picture update to session $sessionId", e)
+            }
+        }
     }
 
     private fun sendError(
