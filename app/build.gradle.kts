@@ -1,5 +1,24 @@
+import org.springframework.boot.gradle.tasks.bundling.BootJar
+
 plugins {
     alias(libs.plugins.chirp.spring.boot.app)
+}
+
+tasks {
+    named<BootJar>("bootJar") {
+        from(project(":notification").projectDir.resolve("src/main/resources")) {
+            into("")
+        }
+        from(project(":user").projectDir.resolve("src/main/resources")) {
+            into("")
+        }
+        from(project(":chat").projectDir.resolve("src/main/resources")) {
+            into("")
+        }
+        from(project(":common").projectDir.resolve("src/main/resources")) {
+            into("")
+        }
+    }
 }
 
 dependencies {
