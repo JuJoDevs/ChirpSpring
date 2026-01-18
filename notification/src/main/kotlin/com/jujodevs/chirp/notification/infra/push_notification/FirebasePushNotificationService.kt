@@ -145,7 +145,7 @@ class FirebasePushNotificationService(
                 "temporary failures: ${temporaryFailures.size}, permanent failures: ${permanentFailures.size}")
 
         return PushNotificationSendResult(
-            success = succeeded,
+            succeeded = succeeded,
             temporaryFailures = temporaryFailures,
             permanentFailures = permanentFailures
         )
