@@ -96,3 +96,6 @@ nginx:
 supabase:
   url: ${SUPABASE_PROJECT_URL}
   service-key: ${SUPABASE_SERVICE_KEY}
+
+firebase:
+  credentials-path: "classpath:firebase-credentials/chirp-firebase-adminsdk.json"
