@@ -15,5 +15,3 @@ subprojects {
     version = rootProject.version
     description = rootProject.description
 }
-
-
